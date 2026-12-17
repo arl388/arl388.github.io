@@ -1,0 +1,99 @@
+<!-- NOTES POST TEMPLATE. Saved for later; this folder starts with an underscore so GitHub Pages does not publish it.
+     To use: copy this file to notes/<short-name>.html, edit the title, date, text and images, and link it from the notes list in index.html (see _notes/notes-section.html). -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sample post</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<style>
+  :root {
+    --bg: #FBFAF7; --ink: #181816; --muted: #77746b; --rule: #d9d6cc;
+    --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.6; letter-spacing: .01em; }
+  a { color: inherit; text-decoration: none; }
+  html { color-scheme: light; }
+  body { background: var(--bg); }
+  .strip { text-align: center; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 9px 12px; border-bottom: 1px solid var(--rule); background: #f3f1ea; }
+  .mast { text-align: center; padding: 20px 16px 6px; }
+  .word { font: 500 22px/1 var(--serif); letter-spacing: .14em; text-transform: uppercase; }
+  .nav { display: flex; justify-content: center; gap: 26px; flex-wrap: wrap; padding: 12px 16px 18px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+  .nav a:hover { opacity: .6; }
+
+  .word { display:block; }
+  .post { max-width: 660px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left,0px)) 40px; }
+  .meta { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: clamp(36px,7vw,72px) 0 14px; }
+  h1 { font: 400 clamp(32px,6vw,48px)/1.12 var(--serif); letter-spacing:-.005em; margin: 0 0 14px; text-wrap: balance; }
+  .dek { font: italic 400 21px/1.5 var(--serif); color: var(--muted); margin: 0 0 clamp(32px,5vw,48px); }
+  .post p { margin: 0 0 1.3em; font: 400 20px/1.7 var(--serif); text-wrap: pretty; }
+  .post h2 { font: 500 11px var(--sans); letter-spacing:.16em; text-transform:uppercase; margin: 2.6em 0 1.1em; }
+  .post sup { font: 11px var(--sans); line-height:0; } .post sup a { border-bottom:1px solid var(--ink); padding:0 1px; }
+  blockquote { margin: 1.8em 0; padding: 0 0 0 22px; border-left: 1px solid var(--ink); }
+  blockquote p { font-style: italic; margin: 0 0 .5em; }
+  blockquote cite { font: normal 11px var(--sans); letter-spacing:.12em; text-transform:uppercase; color: var(--muted); }
+  figure { margin: 2.2em 0; }
+  figure img { display:block; width:100%; height:100%; object-fit:cover; }
+  .wide { aspect-ratio: 3 / 2; overflow:hidden; background:#ddd; }
+  .wide img { object-position: 50% 30%; }
+  .pair { display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pair div { aspect-ratio: 4/5; overflow:hidden; background:#ddd; }
+  figcaption { font-size: 12px; line-height:1.5; letter-spacing:.04em; color: var(--muted); margin-top: 10px; }
+  .end { text-align:center; letter-spacing:.5em; color: var(--muted); margin: 2.6em 0 1.8em; }
+  .fn { border-top:1px solid var(--rule); padding-top:1.2em; font-size:14px; line-height:1.65; color:#4a4842; }
+  .fn ol { margin:0; padding-left:1.5em; } .fn li { margin-bottom:.6em; } .fn a.b { border:0; margin-left:4px; }
+  .pn { display:grid; grid-template-columns: 1fr 1fr; gap:16px; border-top:1px solid var(--rule); margin-top:2.4em; padding-top:1.2em; }
+  .pn a { display:block; } .pn .l { display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .pn .t { font: 400 19px/1.3 var(--serif); } .pn a:hover .t { text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
+  .pn .nx { text-align:right; }
+  .foot { padding: 28px 24px 48px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: center; border-top: 1px solid var(--rule); margin-top: 32px; }
+  @media (max-width:760px){ .strip{font-size:10px;letter-spacing:.04em} .nav{gap:16px;font-size:10px;letter-spacing:.1em} .word{font-size:19px} .post p{font-size:18px} .pair{gap:8px} .pn{grid-template-columns:1fr} .pn .nx{text-align:left} }
+
+</style></head><body>
+<div class="strip" id="strip"></div>
+<header class="mast"><a class="word" href="index.html">Alexandra Rone Lang</a></header>
+<nav class="nav"><a href="index.html#writing">Writing</a><a href="index.html#notes">Notes</a><a href="index.html#recognition">Recognition</a><a href="index.html#contact">Contact</a></nav>
+
+<article class="post">
+  <div class="meta">Notes &middot; 12 December 2026 &middot; 6 min read</div>
+  <h1>Lorem ipsum dolor sit amet, consectetur adipiscing</h1>
+  <p class="dek">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam quis nostrud.</p>
+
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.<sup><a href="#fn1" id="r1">1</a></sup> Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+  <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.</p>
+
+  <figure class="wide"><img src="field.jpg" alt="Sample full-width photo"></figure>
+  <figcaption style="margin-top:-1.4em;margin-bottom:2em">Figure caption in small type. Nemo enim ipsam voluptatem quia voluptas sit aspernatur.</figcaption>
+
+  <h2>Quis autem vel eum</h2>
+  <p>Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.<sup><a href="#fn2" id="r2">2</a></sup> Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam.</p>
+
+  <blockquote><p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti.</p><cite>Cicero, probably</cite></blockquote>
+
+  <p>Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus.</p>
+
+  <figure><div class="pair"><div><img src="meadow-1.jpg" alt="Sample portrait one" style="object-position:50% 25%"></div><div><img src="meadow-2.jpg" alt="Sample portrait two" style="object-position:50% 30%"></div></div>
+  <figcaption>Two images side by side, for pieces that need a pair. Temporibus autem quibusdam et aut officiis debitis.</figcaption></figure>
+
+  <h2>Itaque earum rerum</h2>
+  <p>Hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat. Quis nostrud exercitation, ullamco laboris nisi ut aliquip ex ea commodo.</p>
+  <div class="end">&middot; &middot; &middot;</div>
+
+  <div class="fn"><ol>
+    <li id="fn1">A footnote sits here in smaller type. Lorem ipsum dolor sit amet. <a class="b" href="#r1" aria-label="Back to text">&#8617;</a></li>
+    <li id="fn2">A second footnote, which can run longer and carry a citation, such as Aquinas, <em>Summa Theologiae</em>, I, q. 13. <a class="b" href="#r2" aria-label="Back to text">&#8617;</a></li>
+  </ol></div>
+
+  <nav class="pn"><a class="pv2" href="index.html#notes"><span class="l">&larr; Previous</span><span class="t">Sed ut perspiciatis unde omnis iste natus</span></a><a class="nx" href="index.html#notes"><span class="l">Next &rarr;</span><span class="t">Nemo enim ipsam voluptatem quia voluptas</span></a></nav>
+</article>
+<div class="foot">&copy; 2026 Alexandra Rone Lang</div>
+<script>
+  function strip() {
+    var d = new Date(), o = { timeZone: 'America/New_York' };
+    var day = d.toLocaleDateString('en-US', Object.assign({ weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }, o));
+    var tm = d.toLocaleTimeString('en-US', Object.assign({ hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }, o));
+    document.getElementById('strip').textContent = 'Bryn Mawr, PA  |  ' + day + '  |  ' + tm;
+  }
+  strip(); setInterval(strip, 30000);
+</script></body></html>
