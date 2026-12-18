@@ -69,13 +69,16 @@ h2 { font: 400 11px var(--sans); letter-spacing: .16em; text-transform: uppercas
 @media (min-width: 761px) { .hero { height: clamp(460px, 46vw, 780px); } }
 body { padding-left:0; padding-right:0; }
 .credit { text-align:right; font-size:11px; letter-spacing:.08em; color:var(--muted); padding:8px max(16px, env(safe-area-inset-right,0px)) 0; }
-  /* easter egg: type "roswell" and a small ufo drifts across the page */
-  .ufo-fly { position: fixed; top: 18vh; left: 0; width: 84px; z-index: 50; pointer-events: none; color: var(--ink); filter: drop-shadow(0 0 3px rgba(251,250,247,.95)); opacity: 0; animation: ufo-cross 6.5s ease-in-out forwards; }
-  @keyframes ufo-cross { 0% { transform: translate(-120px, 0) rotate(-3deg); opacity: 0; } 8% { opacity: 1; } 25% { transform: translate(22vw, -14px) rotate(3deg); }
-    50% { transform: translate(52vw, 10px) rotate(-3deg); } 75% { transform: translate(80vw, -12px) rotate(3deg); } 92% { opacity: 1; } 100% { transform: translate(calc(100vw + 40px), 0) rotate(-2deg); opacity: 0; } }
-  .ufo-fly.calm { left: 50%; margin-left: -42px; animation: ufo-calm 3s ease-in-out forwards; }
-  @keyframes ufo-calm { 0%, 100% { opacity: 0; } 30%, 70% { opacity: 1; } }
-  @media (max-width: 600px) { .ufo-fly { width: 64px; } .ufo-fly.calm { margin-left: -32px; } }
+  /* easter egg: type "roswell" */
+  .beam { position: fixed; inset: 0; z-index: 50; pointer-events: none; overflow: hidden; }
+  .beam .ray { position: absolute; width: 56px; margin-left: -28px; opacity: 0; clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%);
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--ink) 22%, transparent), transparent 92%); animation: ray 3s ease-in-out forwards; }
+  .beam .al { position: absolute; width: 34px; margin-left: -17px; margin-top: -48px; color: var(--ink); opacity: 0; animation: lift 2.6s cubic-bezier(.5, 0, .8, .6) forwards; }
+  @keyframes ray { 0% { opacity: 0; } 18% { opacity: 1; } 70% { opacity: .9; } 100% { opacity: 0; } }
+  @keyframes lift { 0% { opacity: 0; transform: translateY(0) rotate(-4deg); } 12% { opacity: 1; } 35% { transform: translateY(calc(var(--rise) * -.12)) rotate(5deg); }
+    70% { opacity: 1; transform: translateY(calc(var(--rise) * -.6)) rotate(-4deg); } 100% { opacity: 0; transform: translateY(calc(var(--rise) * -1)) rotate(3deg); } }
+  .beam.calm .al { animation: calm 2.6s ease-in-out forwards; }
+  @keyframes calm { 0%, 100% { opacity: 0; } 30%, 70% { opacity: 1; } }
 </style>
 </head>
 <body>
@@ -115,27 +118,40 @@ document.getElementById('strip').textContent = 'Bryn Mawr, PA  |  ' + day + '  |
 strip(); setInterval(strip, 30000);
 </script>
 <script>
-  /* easter egg: typing "roswell" sends a small ufo drifting across the page */
+  /* easter egg: typing "roswell" sends a few small aliens up a beam of light */
   (function () {
     var phrase = "roswell", buf = "", busy = false;
-    var svg = '<svg viewBox="0 0 64 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">' +
-      '<path d="M26 22 L18 40 H46 L38 22 Z" fill="currentColor" stroke="none" opacity=".18"/>' +
-      '<ellipse cx="32" cy="18" rx="28" ry="6"/><path d="M21 15 C22 5 42 5 43 15"/></svg>';
-    function fly() {
+    var svg = '<svg viewBox="0 0 30 44" fill="none" stroke="#181816" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M5 28 L1.5 19 M25 28 L28.5 19" />' +
+      '<path d="M12.5 22 V26.5 M17.5 22 V26.5" />' +
+      '<path d="M10 27 H20 L18.5 38 H11.5 Z" fill="#cfd3c4"/>' +
+      '<path d="M13 38 L12 43 M17 38 L18 43" />' +
+      '<path d="M15 1.5 C6 1.5 1.8 8 3.8 14.5 C5.8 19.5 11 23 15 23 C19 23 24.2 19.5 26.2 14.5 C28.2 8 24 1.5 15 1.5 Z" fill="#cfd3c4"/>' +
+      '<ellipse cx="9.2" cy="12.6" rx="4.6" ry="2.5" transform="rotate(28 9.2 12.6)" fill="#181816" stroke="none"/>' +
+      '<ellipse cx="20.8" cy="12.6" rx="4.6" ry="2.5" transform="rotate(-28 20.8 12.6)" fill="#181816" stroke="none"/>' +
+      '<path d="M13.6 19 H16.4" stroke-width="1"/></svg>';
+    function beam() {
       if (busy) return; busy = true;
-      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var el = document.createElement("div"); el.className = "ufo-fly" + (calm ? " calm" : ""); el.setAttribute("aria-hidden", "true");
-      el.innerHTML = svg; document.body.appendChild(el);
-      setTimeout(function () { el.remove(); busy = false; }, 7000);
+      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches, H = window.innerHeight, W = window.innerWidth;
+      var wrap = document.createElement("div"); wrap.className = "beam" + (calm ? " calm" : ""); wrap.setAttribute("aria-hidden", "true");
+      var n = W < 600 ? 5 : 8;
+      for (var i = 0; i < n; i++) {
+        var x = (6 + Math.random() * 88) / 100 * W, y = (.5 + Math.random() * .35) * H, d = Math.round(Math.random() * 900);
+        var ray = document.createElement("div"); ray.className = "ray";
+        ray.style.cssText = "left:" + x + "px;top:" + y + "px;height:" + (H - y) + "px;animation-delay:" + d + "ms";
+        var al = document.createElement("div"); al.className = "al"; al.innerHTML = svg;
+        al.style.cssText = "left:" + x + "px;top:" + y + "px;--rise:" + (y + 70) + "px;animation-delay:" + d + "ms";
+        if (!calm) wrap.appendChild(ray); wrap.appendChild(al);
+      }
+      document.body.appendChild(wrap);
+      setTimeout(function () { wrap.remove(); busy = false; }, 4800);
     }
     document.addEventListener("keydown", function (e) {
       var t = e.target, tag = t && t.tagName;
       if (e.metaKey || e.ctrlKey || e.altKey || tag === "INPUT" || tag === "TEXTAREA" || (t && t.isContentEditable)) return;
       if (e.key.length !== 1) return;
-      var next = (buf + e.key.toLowerCase()).slice(-phrase.length);
-      if (e.key === " " && phrase.indexOf(next) === 0 && next.length > 1) e.preventDefault();
-      buf = next;
-      if (buf === phrase) { buf = ""; fly(); }
+      buf = (buf + e.key.toLowerCase()).slice(-phrase.length);
+      if (buf === phrase) { buf = ""; beam(); }
     });
   })();
 </script>
