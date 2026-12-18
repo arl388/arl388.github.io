@@ -69,7 +69,7 @@ h2 { font: 400 11px var(--sans); letter-spacing: .16em; text-transform: uppercas
 @media (min-width: 761px) { .hero { height: clamp(460px, 46vw, 780px); } }
 body { padding-left:0; padding-right:0; }
 .credit { text-align:right; font-size:11px; letter-spacing:.08em; color:var(--muted); padding:8px max(16px, env(safe-area-inset-right,0px)) 0; }
-  /* easter egg: type "beam me up" and a small ufo drifts across the page */
+  /* easter egg: type "roswell" and a small ufo drifts across the page */
   .ufo-fly { position: fixed; top: 18vh; left: 0; width: 84px; z-index: 50; pointer-events: none; color: var(--ink); filter: drop-shadow(0 0 3px rgba(251,250,247,.95)); opacity: 0; animation: ufo-cross 6.5s ease-in-out forwards; }
   @keyframes ufo-cross { 0% { transform: translate(-120px, 0) rotate(-3deg); opacity: 0; } 8% { opacity: 1; } 25% { transform: translate(22vw, -14px) rotate(3deg); }
     50% { transform: translate(52vw, 10px) rotate(-3deg); } 75% { transform: translate(80vw, -12px) rotate(3deg); } 92% { opacity: 1; } 100% { transform: translate(calc(100vw + 40px), 0) rotate(-2deg); opacity: 0; } }
@@ -115,9 +115,9 @@ document.getElementById('strip').textContent = 'Bryn Mawr, PA  |  ' + day + '  |
 strip(); setInterval(strip, 30000);
 </script>
 <script>
-  /* easter egg: typing "beam me up" sends a small ufo drifting across the page */
+  /* easter egg: typing "roswell" sends a small ufo drifting across the page */
   (function () {
-    var phrase = "beam me up", buf = "", busy = false;
+    var phrase = "roswell", buf = "", busy = false;
     var svg = '<svg viewBox="0 0 64 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">' +
       '<path d="M26 22 L18 40 H46 L38 22 Z" fill="currentColor" stroke="none" opacity=".18"/>' +
       '<ellipse cx="32" cy="18" rx="28" ry="6"/><path d="M21 15 C22 5 42 5 43 15"/></svg>';
